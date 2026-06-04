@@ -36,6 +36,7 @@ def feature_engineering_node(state: dict) -> dict:
     Returns:
         Dict with 'feature_suggestions' key (markdown string).
     """
+    print("--- [Agent 4/5] Generating Feature Engineering Suggestions (Ollama) ---")
     dataset_summary = state["dataset_summary"]
     quality_report = state["quality_report"]
     target_column = state["target_column"]
@@ -47,6 +48,7 @@ def feature_engineering_node(state: dict) -> dict:
     )
 
     llm = _get_llm()
+    print("... waiting for Ollama ...")
     response = llm.invoke([HumanMessage(content=prompt_text)])
 
     return {"feature_suggestions": response.content}

@@ -37,6 +37,7 @@ def model_recommendation_node(state: dict) -> dict:
     Returns:
         Dict with 'model_recommendations' key (markdown string).
     """
+    print("--- [Agent 3/5] Generating Model Recommendations (Ollama) ---")
     dataset_summary = state["dataset_summary"]
     quality_report = state["quality_report"]
     target_column = state["target_column"]
@@ -49,6 +50,7 @@ def model_recommendation_node(state: dict) -> dict:
     )
 
     llm = _get_llm()
+    print("... waiting for Ollama ...")
     response = llm.invoke([HumanMessage(content=prompt_text)])
 
     return {"model_recommendations": response.content}

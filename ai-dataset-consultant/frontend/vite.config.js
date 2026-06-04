@@ -7,9 +7,18 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
-      '/upload': 'http://localhost:8000',
-      '/analyze': 'http://localhost:8000',
-      '/health': 'http://localhost:8000',
+      '/upload': {
+        target: 'http://localhost:8000',
+
+      },
+      '/analyze': {
+        target: 'http://localhost:8000',
+
+      },
+      '/health': {
+        target: 'http://localhost:8000',
+
+      }
     },
   },
 })

@@ -66,6 +66,7 @@ def report_generator_node(state: dict) -> dict:
     Returns:
         Dict with 'final_report' key (markdown string).
     """
+    print("--- [Agent 5/5] Generating Final Markdown Report (Ollama) ---")
     prompt_text = REPORT_PROMPT.format(
         dataset_summary=json.dumps(state["dataset_summary"], indent=2),
         quality_report=json.dumps(state["quality_report"], indent=2),
@@ -75,6 +76,8 @@ def report_generator_node(state: dict) -> dict:
     )
 
     llm = _get_llm()
+    print("... waiting for Ollama ...")
     response = llm.invoke([HumanMessage(content=prompt_text)])
+    print("--- Analysis Complete! ---")
 
     return {"final_report": response.content}

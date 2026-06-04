@@ -25,6 +25,7 @@ def quality_checker_node(state: dict) -> dict:
     Returns:
         Dict with 'quality_report' key to merge into state.
     """
+    print("--- [Agent 2/5] Checking Data Quality ---")
     file_path = state["file_path"]
     target_column = state["target_column"]
     dataset_summary = state["dataset_summary"]

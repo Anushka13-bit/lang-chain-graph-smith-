@@ -37,7 +37,7 @@ Before recommending models, analyze:
 
 4. Model Selection Rules
 
-   For SMALL datasets:
+   For SMALLto medium datasets:
    - Consider Linear/Logistic Regression, Decision Trees, Random Forests.
    - Do not automatically recommend boosting models first.
 

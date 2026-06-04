@@ -6,7 +6,7 @@ import axios from 'axios';
 
 const api = axios.create({
   baseURL: '',   // Uses Vite proxy — requests go to localhost:8000
-  timeout: 300000, // 5 minutes — LLM calls can be slow
+  timeout: 900000, // 15 minutes — LLM calls (especially local ones) can be slow
 });
 
 /**

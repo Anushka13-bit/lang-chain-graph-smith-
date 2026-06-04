@@ -23,6 +23,7 @@ def profiler_node(state: dict) -> dict:
     Returns:
         Dict with 'dataset_summary' key to merge into state.
     """
+    print("--- [Agent 1/5] Profiling Dataset ---")
     file_path = state["file_path"]
     df = load_csv(file_path)
 
