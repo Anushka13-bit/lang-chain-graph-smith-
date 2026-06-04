@@ -7,20 +7,18 @@ based on the dataset profile and quality report.
 import json
 import os
 
-from langchain_anthropic import ChatAnthropic
+from langchain_ollama import ChatOllama
 from langchain_core.messages import HumanMessage
 from langsmith import traceable
 
 from prompts.model_prompt import MODEL_RECOMMENDATION_PROMPT
 
 
-def _get_llm() -> ChatAnthropic:
-    """Create a ChatAnthropic instance."""
-    return ChatAnthropic(
-        model="claude-sonnet-4-5-20250929",
-        anthropic_api_key=os.getenv("ANTHROPIC_API_KEY"),
+def _get_llm() -> ChatOllama:
+    """Create a ChatOllama instance."""
+    return ChatOllama(
+        model="mistral:latest",
         temperature=0.3,
-        max_tokens=4096,
     )
 
 

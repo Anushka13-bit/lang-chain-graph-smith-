@@ -1,6 +1,6 @@
 """Prompt template for the Model Recommendation Agent."""
 
-MODEL_RECOMMENDATION_PROMPT = """You are an expert machine learning consultant. Based on the dataset analysis below, recommend the most suitable ML models for the given prediction task.
+MODEL_RECOMMENDATION_PROMPT = """You are a senior machine learning architect specializing in model selection for structured/tabular datasets.
 
 ## Dataset Summary
 {dataset_summary}
@@ -9,47 +9,94 @@ MODEL_RECOMMENDATION_PROMPT = """You are an expert machine learning consultant. 
 {quality_report}
 
 ## Target Column
-Name: {target_column}
+{target_column}
 
-## Instructions
+## Objective
+Recommend the TOP 3 most suitable machine learning models for this dataset.
 
-1. Determine whether this is a **classification** or **regression** problem based on the target column type and distribution.
-2. Recommend **3-5 ML models** that would be most suitable for this dataset.
-3. For each recommended model, provide:
-   - **Model Name**
-   - **Why it's suitable** for this specific dataset
-   - **Pros** (at least 2)
-   - **Cons** (at least 2)
-   - **Estimated complexity** (Low / Medium / High)
-4. Rank models from most recommended to least.
-5. Consider the dataset size, number of features, data quality issues, and feature types.
+## Decision Framework
+
+Before recommending models, analyze:
+
+1. Dataset Size
+   - Small: < 5,000 rows
+   - Medium: 5,000 - 100,000 rows
+   - Large: > 100,000 rows
+
+2. Feature Characteristics
+   - Number of numerical features
+   - Number of categorical features
+   - Presence of high-cardinality categorical variables
+   - Missing values
+   - Outliers
+
+3. Target Characteristics
+   - Classification or Regression
+   - Number of classes (if classification)
+   - Distribution characteristics
+
+4. Model Selection Rules
+
+   For SMALL datasets:
+   - Consider Linear/Logistic Regression, Decision Trees, Random Forests.
+   - Do not automatically recommend boosting models first.
+
+   For MEDIUM to LARGE structured/tabular datasets:
+   - Prefer tree-based ensemble methods such as Random Forest, Gradient Boosting, XGBoost, LightGBM, CatBoost when relationships are likely nonlinear.
+   - Only rank Linear Regression first if the dataset appears simple, mostly numerical, and likely linear.
+
+   For datasets with:
+   - High-cardinality categorical features → prefer CatBoost, LightGBM, Random Forest.
+   - Significant nonlinear relationships → prefer boosting methods.
+   - Many missing values → prefer CatBoost or tree ensembles.
+   - Mixed numerical and categorical features → prefer tree-based methods over linear models.
+
+5. Recommendation Constraints
+
+   - Do NOT rank Linear Regression #1 simply because the target is continuous.
+   - Justify every recommendation using evidence from the dataset.
+   - Rank models based on expected real-world performance, not textbook simplicity.
+   - Consider interpretability, training cost, and expected predictive power.
+   - Avoid recommending models that are computationally impractical for the dataset size.
 
 ## Output Format
 
-Write your response in clean Markdown with the following structure:
+### Dataset Assessment
+- Dataset Size: ...
+- Problem Type: ...
+- Key Characteristics:
+  - ...
+  - ...
+  - ...
 
-### Problem Type
-[Classification / Regression] — brief justification
+### Top 3 Recommended Models
 
-### Recommended Models
-
-#### 1. [Model Name] ⭐ (Most Recommended)
-**Why:** ...
-**Pros:**
+#### 1. Model Name ⭐
+Why this is the best choice:
 - ...
 - ...
-**Cons:**
+
+Expected strengths on this dataset:
 - ...
 - ...
-**Complexity:** [Low/Medium/High]
 
-(Repeat for each model)
+#### 2. Model Name
+Why:
+- ...
+- ...
 
-### Summary Table
-| Model | Type | Complexity | Best For |
-|-------|------|-----------|----------|
-| ...   | ...  | ...       | ...      |
+#### 3. Model Name
+Why:
+- ...
+- ...
 
-### Additional Notes
-Any other relevant considerations for model selection.
+### Final Recommendation
+
+Best model to try first: ...
+
+Reason:
+2-3 concise sentences explaining why it is the strongest candidate for this specific dataset.
+
+### Feature Engineering Suggestions
+Provide ONLY 3 high-impact feature engineering recommendations.
 """

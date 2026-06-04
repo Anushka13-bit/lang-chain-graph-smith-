@@ -37,8 +37,8 @@ Built with **FastAPI** + **LangGraph** + **LangChain** + **LangSmith** (backend)
                                        └──────────────────┘
                                               │
                                     ┌─────────┴─────────┐
-                                    │  Claude Sonnet    │
-                                    │  (Anthropic LLM)  │
+                                    │  Ollama (Mistral)     │
+                                    │  (Local LLM)          │
                                     └───────────────────┘
 ```
 
@@ -56,7 +56,7 @@ START → Dataset Profiler → Quality Checker → Model Recommendation → Feat
 
 - Python 3.11+
 - Node.js 18+
-- Anthropic API key (Claude)
+- Ollama installed with `mistral:latest`
 - LangSmith API key (optional, for tracing)
 
 ### 1. Backend Setup
@@ -71,8 +71,7 @@ source venv/bin/activate  # macOS/Linux
 # Install dependencies
 pip install -r requirements.txt
 
-# Configure environment (edit .env with your API keys)
-# ANTHROPIC_API_KEY=your-key
+# No API key needed for local Ollama
 # LANGSMITH_API_KEY=your-key (optional)
 
 # Run the server
@@ -199,7 +198,7 @@ ai-dataset-consultant/
 | Backend | FastAPI, Python 3.11+ |
 | AI Orchestration | LangGraph |
 | LLM Framework | LangChain |
-| LLM Provider | Anthropic (Claude Sonnet) |
+| LLM Provider | Ollama (Mistral) |
 | Observability | LangSmith |
 | Data Analysis | pandas, numpy, scipy |
 | Frontend | React 19, Vite |

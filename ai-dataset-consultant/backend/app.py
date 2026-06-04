@@ -17,9 +17,7 @@ from pydantic import BaseModel
 
 # Load environment variables (.env in the backend directory or parent)
 load_dotenv()
-# Also try loading from parent (root workspace) if keys not found
-if not os.getenv("ANTHROPIC_API_KEY"):
-    load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+# No API key check needed for local Ollama
 
 from graph.workflow import build_workflow
 from utils.data_loader import load_csv, get_column_info

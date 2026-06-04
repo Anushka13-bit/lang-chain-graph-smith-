@@ -4,7 +4,7 @@ python-dotenv
 
 langchain
 langchain-core
-langchain-anthropic
+langchain-ollama
 langgraph
 langsmith
 
